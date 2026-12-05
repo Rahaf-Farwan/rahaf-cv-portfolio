@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Rahaf CV</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-dark: #09162b;
+      --white: #ffffff;
+      --bg-light: #f4f7fb;
+      --text-main: #111827;
+      --border: #d8e1ee;
+      --rule: #4b5563;
+      --danger: #b91c1c;
+
+      /* تحكم المستخدم بالخط والحجم والمسافات */
+      --cv-font: Arial, Helvetica, sans-serif;
+      --cv-size: 10pt;
+      --cv-line: 1.3;
+      --cv-sec-gap: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+    }
+
+    header {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: clamp(0.78rem, 1.8vw, 0.85rem);
+      color: #dbeafe;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 9px 14px;
+      min-height: 38px;
+      border-radius: 7px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      touch-action: manipulation;
+    }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      background-color: #e2e8f0;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    /* شريط التحكم العلوي بالخط والحجم */
+    .top-controls {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: auto;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .control-item label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      white-space: nowrap;
+    }
+
+    .control-item select {
+      padding: 7px 10px;
+      min-height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      background-color: var(--white);
+    }
+
+    .size-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .size-stepper button {
+      background-color: var(--bg-light);
+      color: var(--navy);
+      border: none;
+      padding: 7px 12px;
+      min-height: 36px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .size-stepper button:hover {
+      background-color: #dbeafe;
+    }
+
+    .size-stepper span {
+      padding: 0 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .one-page-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background-color: #eef3fa;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .one-page-pill input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 16px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .panel-title {
+      color: var(--navy);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .panel label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--navy-dark);
+    }
+
+    .panel input,
+    .panel textarea,
+    .panel select {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      min-height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background-color: var(--white);
+    }
+
+    .panel input:focus,
+    .panel textarea:focus,
+    .panel select:focus {
+      outline: 2px solid var(--navy);
+      border-color: var(--navy);
+    }
+
+    .panel textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .dynamic-group {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .group-header h3 {
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .btn-add {
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 6px 12px;
+      min-height: 34px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .item-card {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .item-card input {
+      margin-bottom: 6px;
+    }
+
+    .btn-remove {
+      margin-top: 5px;
+      padding: 4px 2px;
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* القالب المعياري (صفحة واحدة ATS) */
+    .cv-sheet {
+      background-color: var(--white);
+      border: 1px solid #cbd5e1;
+      padding: 18px 22px;
+      font-family: var(--cv-font);
+      font-size: var(--cv-size);
+      line-height: var(--cv-line);
+      color: #000000;
+      width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .std-header {
+      text-align: center;
+      margin-bottom: calc(var(--cv-sec-gap) + 2px);
+    }
+
+    .std-name {
+      font-size: 1.42em;
+      font-weight: 700;
+      color: #000000;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .std-role {
+      font-size: 0.95em;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .std-contact {
+      font-size: 0.85em;
+      color: #111827;
+      margin-top: 3px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .std-contact a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .std-section {
+      margin-top: var(--cv-sec-gap);
+      clear: both;
+    }
+
+    .std-section-title {
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1px;
+      margin-bottom: 4px;
+    }
+
+    .std-summary {
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+    }
+
+    .std-edu-line {
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+    }
+
+    .std-edu-degree {
+      font-weight: 700;
+    }
+
+    .std-block {
+      margin-bottom: 5px;
+    }
+
+    .std-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .std-block-head {
+      font-size: 0.88em;
+      font-weight: 700;
+      color: #000000;
+      overflow-wrap: anywhere;
+    }
+
+    .std-bullets {
+      margin-top: 1px;
+      padding-inline-start: 16px;
+      font-size: 0.85em;
+    }
+
+    .std-bullets li {
+      margin-bottom: 1px;
+      overflow-wrap: anywhere;
+    }
+
+    /* التجاوب مع الأجهزة اللوحية والجوالات */
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 12px auto;
+        padding: 0 10px;
+      }
+      .top-controls {
+        padding: 10px 12px;
+      }
+      header {
+        padding: 12px 14px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+      .control-group {
+        width: 100%;
+        gap: 8px;
+      }
+      .control-item {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .control-item select {
+        flex: 1 1 auto;
+        max-width: 210px;
+      }
+      .one-page-pill {
+        width: 100%;
+      }
+      .panel {
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .cv-sheet {
+        padding: 14px 14px;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 7mm 10mm;
+    }
+
+    @media print {
+      header,
+      .top-controls,
+      .editor-panel,
+      .preview-panel > .panel-title {
+        display: none !important;
+      }
+      body {
+        background-color: var(--white);
+      }
+      .container {
+        display: block;
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .preview-panel {
+        border: none;
+        padding: 0;
+      }
+      .cv-sheet {
+        border: none;
+        padding: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-title">Rahaf CV | رهف CV</div>
+      <div class="brand-sub">Your Career. Your Story. — Standard ATS Resume Builder</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="btn-lang" onclick="toggleLang()">العربية</button>
+      <button class="btn btn-white" id="btn-print" onclick="printSinglePage()">Print / Save PDF</button>
+    </div>
+  </header>
+
+  <!-- شريط التحكم بالخط والحجم في أعلى الصفحة -->
+  <div class="top-controls">
+    <div class="control-group">
+      <div class="control-item">
+        <label id="lbl-font-family" for="sel-font">Font Family:</label>
+        <select id="sel-font" onchange="updateTypography()">
+          <option value="Arial, Helvetica, sans-serif">Arial (ATS Standard)</option>
+          <option value='Calibri, "Segoe UI", sans-serif'>Calibri</option>
+          <option value='"Times New Roman", Times, serif'>Times New Roman</option>
+          <option value='"Segoe UI", Tahoma, Arial, sans-serif'>Segoe UI</option>
+          <option value="Tahoma, Arial, sans-serif">Tahoma</option>
+        </select>
+      </div>
+
+      <div class="control-item">
+        <label id="lbl-font-size">Font Size:</label>
+        <div class="size-stepper">
+          <button type="button" onclick="changeFontSize(-0.5)" title="Decrease">A-</button>
+          <span id="val-size">10pt</span>
+          <button type="button" onclick="changeFontSize(0.5)" title="Increase">A+</button>
+        </div>
+      </div>
+
+      <div class="control-item">
+        <label id="lbl-line-height" for="sel-line">Line Spacing:</label>
+        <select id="sel-line" onchange="updateTypography()">
+          <option value="1.18">Compact (1.18)</option>
+          <option value="1.25">Tight (1.25)</option>
+          <option value="1.3" selected>Standard (1.30)</option>
+          <option value="1.4">Relaxed (1.40)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="one-page-pill">
+      <label style="margin:0; cursor:pointer; display:flex; align-items:center; gap:6px;">
+        <input type="checkbox" id="chk-onepage" checked onchange="toggleOnePageMode()" />
+        <span id="lbl-onepage">1-Page Auto Fit</span>
+      </label>
+      <span id="page-status" style="color:#0f5132;">1 Page Ready ✓</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- لوحة الإدخال -->
+    <section class="panel editor-panel">
+      <h2 class="panel-title" id="lbl-editor-title">Resume Details</h2>
+
+      <div class="field">
+        <label id="lbl-name" for="in-name">Full Name</label>
+        <input id="in-name" type="text" value="" oninput="renderPreview()" />
+      </div>
+
+      <div class="field">
+        <label id="lbl-role" for="in-role">Headline / Target Role</label>
+        <input id="in-role" type="text" value="" oninput="renderPreview()" />
+      </div>
+
+      <div class="field">
+        <label id="lbl-contact" for="in-contact">Contact Line (Location | Phone | Email | LinkedIn)</label>
+        <input id="in-contact" type="text" value="" oninput="renderPreview()" />
+      </div>
+
+      <div class="field">
+        <label id="lbl-summary" for="in-summary">Professional Summary</label>
+        <textarea id="in-summary" oninput="renderPreview()"></textarea>
+      </div>
+
+      <!-- التعليم -->
+      <div class="field row-2">
+        <div>
+          <label id="lbl-edu-degree" for="sel-edu-degree">Degree</label>
+          <select id="sel-edu-degree" onchange="renderPreview()">
+            <option value="" id="opt-degree-default">-- Select --</option>
+            <option value="Diploma" data-ar="دبلوم" data-en="Diploma">Diploma</option>
+            <option value="Bachelor's Degree" data-ar="بكالوريوس" data-en="Bachelor's Degree">Bachelor's Degree</option>
+            <option value="Master's Degree" data-ar="ماجستير" data-en="Master's Degree">Master's Degree</option>
+            <option value="Doctorate (PhD)" data-ar="دكتوراه" data-en="Doctorate (PhD)">Doctorate (PhD)</option>
+          </select>
+        </div>
+        <div>
+          <label id="lbl-edu-major" for="in-edu-major">Major</label>
+          <input id="in-edu-major" type="text" value="" oninput="renderPreview()" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="lbl-edu-inst" for="in-edu-inst">University, College & Years</label>
+        <input id="in-edu-inst" type="text" value="" oninput="renderPreview()" />
+      </div>
+
+      <div class="field">
+        <label id="lbl-edu-gpa" for="in-edu-gpa">GPA & Honors</label>
+        <input id="in-edu-gpa" type="text" value="" oninput="renderPreview()" />
+      </div>
+
+      <!-- الخبرة المهنية -->
+      <div class="dynamic-group">
+        <div class="group-header">
+          <h3 id="lbl-exp-group">Professional Experience</h3>
+          <button type="button" class="btn btn-add" id="btn-add-exp" onclick="addItem('exp')">+ Add</button>
+        </div>
+        <div id="exp-list"></div>
+      </div>
+
+      <!-- المشروع الرئيسي -->
+      <div class="dynamic-group">
+        <div class="group-header">
+          <h3 id="lbl-proj-group">Key Project</h3>
+          <button type="button" class="btn btn-add" id="btn-add-proj" onclick="addItem('proj')">+ Add</button>
+        </div>
+        <div id="proj-list"></div>
+      </div>
+
+      <!-- المهارات التقنية -->
+      <div class="field" style="margin-top: 10px;">
+        <label id="lbl-skills" for="in-skills">Technical Skills (Category: skills per line)</label>
+        <textarea id="in-skills" oninput="renderPreview()"></textarea>
+      </div>
+
+      <!-- الشهادات والتدريب -->
+      <div class="field">
+        <label id="lbl-certs" for="in-certs">Certifications & Training (one per line)</label>
+        <textarea id="in-certs" oninput="renderPreview()"></textarea>
+      </div>
+
+      <!-- اللغات -->
+      <div class="field">
+        <label id="lbl-langs" for="in-langs">Languages (Language: Level per line)</label>
+        <textarea id="in-langs" oninput="renderPreview()"></textarea>
+      </div>
+    </section>
+
+    <!-- لوحة المعاينة -->
+    <section class="panel preview-panel">
+      <h2 class="panel-title" id="lbl-preview-title">Standard Resume Preview (1 Page)</h2>
+
+      <article class="cv-sheet" id="cv-sheet">
+        <div class="std-header">
+          <div class="std-name" id="out-name"></div>
+          <div class="std-role" id="out-role"></div>
+          <div class="std-contact" id="out-contact"></div>
+        </div>
+
+        <div class="std-section" id="wrap-summary">
+          <div class="std-section-title" id="sec-summary">PROFESSIONAL SUMMARY</div>
+          <p class="std-summary" id="out-summary"></p>
+        </div>
+
+        <div class="std-section" id="wrap-edu">
+          <div class="std-section-title" id="sec-edu">EDUCATION</div>
+          <div class="std-edu-line std-edu-degree" id="out-edu-degree"></div>
+          <div class="std-edu-line" id="out-edu-inst"></div>
+          <div class="std-edu-line" id="out-edu-gpa"></div>
+        </div>
+
+        <div class="std-section" id="wrap-exp">
+          <div class="std-section-title" id="sec-exp">PROFESSIONAL EXPERIENCE</div>
+          <div id="out-exp"></div>
+        </div>
+
+        <div class="std-section" id="wrap-proj">
+          <div class="std-section-title" id="sec-proj">KEY PROJECT</div>
+          <div id="out-proj"></div>
+        </div>
+
+        <div class="std-section" id="wrap-skills">
+          <div class="std-section-title" id="sec-skills">TECHNICAL SKILLS</div>
+          <ul class="std-bullets" id="out-skills"></ul>
+        </div>
+
+        <div class="std-section" id="wrap-certs">
+          <div class="std-section-title" id="sec-certs">CERTIFICATIONS & TRAINING</div>
+          <ul class="std-bullets" id="out-certs"></ul>
+        </div>
+
+        <div class="std-section" id="wrap-langs">
+          <div class="std-section-title" id="sec-langs">LANGUAGES</div>
+          <ul class="std-bullets" id="out-langs"></ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    let currentLang = "en";
+    let currentFontSize = 10;
+
+    const state = {
+      exp: [{ head: "", bullets: "" }],
+      proj: [{ head: "", bullets: "" }]
+    };
+
+    const i18n = {
+      en: {
+        dir: "ltr",
+        switchBtn: "العربية",
+        printBtn: "Print / Save PDF",
+        editorTitle: "Resume Details",
+        previewTitle: "Standard Resume Preview (1 Page)",
+        fontFamily: "Font Family:",
+        fontSize: "Font Size:",
+        lineHeight: "Line Spacing:",
+        onePage: "1-Page Auto Fit",
+        name: "Full Name",
+        role: "Headline / Target Role",
+        contact: "Contact Line (Location | Phone | Email | LinkedIn)",
+        summary: "Professional Summary",
+        eduDegree: "Degree",
+        selectDegree: "-- Select --",
+        eduMajor: "Major",
+        eduInst: "University, College & Years",
+        eduGpa: "GPA & Honors",
+        expGroup: "Professional Experience",
+        projGroup: "Key Project",
+        addBtn: "+ Add",
+        remove: "Remove",
+        phHeadExp: "Organization | Location",
+        phBulletsExp: "Line 1: Role – Department | Period\nLine 2+: Bullet achievements...",
+        phHeadProj: "Project Title | Project Type",
+        phBulletsProj: "Bullet points (one item per line)...",
+        skills: "Technical Skills (Category: skills per line)",
+        certs: "Certifications & Training (one per line)",
+        langs: "Languages (Language: Level per line)",
+        secSummary: "PROFESSIONAL SUMMARY",
+        secEdu: "EDUCATION",
+        secExp: "PROFESSIONAL EXPERIENCE",
+        secProj: "KEY PROJECT",
+        secSkills: "TECHNICAL SKILLS",
+        secCerts: "CERTIFICATIONS & TRAINING",
+        secLangs: "LANGUAGES",
+        defName: "Full Name",
+        defRole: "Headline / Target Role",
+        defContact: "Location | Phone | Email | LinkedIn",
+        defSummary: "Summary text...",
+        defEduDegree: "Degree & Major",
+        defEduInst: "University, College | Years",
+        defEduGpa: "GPA & Honors"
+      },
+      ar: {
+        dir: "rtl",
+        switchBtn: "English",
+        printBtn: "طباعة / حفظ PDF",
+        editorTitle: "بيانات السيرة الذاتية",
+        previewTitle: "معاينة القالب المعياري (صفحة واحدة)",
+        fontFamily: "نوع الخط:",
+        fontSize: "حجم الخط:",
+        lineHeight: "تباعد الأسطر:",
+        onePage: "ضبط في صفحة واحدة",
+        name: "الاسم الكامل",
+        role: "المسمى الوظيفي / العنوان",
+        contact: "سطر التواصل (المدينة | الجوال | البريد | LinkedIn)",
+        summary: "الملخص المهني",
+        eduDegree: "الدرجة العلمية",
+        selectDegree: "-- اختر --",
+        eduMajor: "التخصص",
+        eduInst: "الجامعة والكلية والفترة الزمنية",
+        eduGpa: "المعدل والتقدير",
+        expGroup: "الخبرة المهنية",
+        projGroup: "المشروع الرئيسي",
+        addBtn: "+ إضافة",
+        remove: "حذف",
+        phHeadExp: "الجهة | المدينة",
+        phBulletsExp: "السطر الأول: الدور – القسم | الفترة\nالأسطر التالية: المهام والإنجازات...",
+        phHeadProj: "اسم المشروع | نوع المشروع",
+        phBulletsProj: "النقاط والإنجازات (كل نقطة في سطر)...",
+        skills: "المهارات التقنية (التصنيف: المهارات في كل سطر)",
+        certs: "الشهادات والتدريب (شهادة واحدة في كل سطر)",
+        langs: "اللغات (اللغة: المستوى في كل سطر)",
+        secSummary: "الملخص المهني",
+        secEdu: "التعليم",
+        secExp: "الخبرة المهنية",
+        secProj: "المشروع الرئيسي",
+        secSkills: "المهارات التقنية",
+        secCerts: "الشهادات والتدريب",
+        secLangs: "اللغات",
+        defName: "الاسم الكامل",
+        defRole: "المسمى الوظيفي",
+        defContact: "المدينة | الجوال | البريد | LinkedIn",
+        defSummary: "نص الملخص المهني...",
+        defEduDegree: "الدرجة العلمية والتخصص",
+        defEduInst: "الجامعة والكلية | الفترة",
+        defEduGpa: "المعدل والتقدير"
+      }
+    };
+
+    function changeFontSize(delta) {
+      currentFontSize = Math.min(13, Math.max(8, currentFontSize + delta));
+      updateTypography();
+    }
+
+    function updateTypography() {
+      const font = document.getElementById("sel-font").value;
+      const line = document.getElementById("sel-line").value;
+
+      document.documentElement.style.setProperty("--cv-font", font);
+      document.documentElement.style.setProperty("--cv-size", currentFontSize + "pt");
+      document.documentElement.style.setProperty("--cv-line", line);
+
+      document.getElementById("val-size").textContent = currentFontSize + "pt";
+      checkPageFit();
+    }
+
+    function toggleOnePageMode() {
+      const isOnePage = document.getElementById("chk-onepage").checked;
+      document.documentElement.style.setProperty("--cv-sec-gap", isOnePage ? "8px" : "12px");
+      checkPageFit();
+    }
+
+    function checkPageFit() {
+      const sheet = document.getElementById("cv-sheet");
+      const status = document.getElementById("page-status");
+      const ok = sheet.scrollHeight <= 1040;
+      if (ok) {
+        status.textContent = currentLang === "en" ? "1 Page Ready ✓" : "ضمن صفحة واحدة ✓";
+        status.style.color = "#0f5132";
+      } else {
+        status.textContent = currentLang === "en" ? "Over 1 page — click A-" : "تجاوز صفحة واحدة — اضغطي A-";
+        status.style.color = "#b91c1c";
+      }
+    }
+
+    function printSinglePage() {
+      if (document.getElementById("chk-onepage").checked) {
+        const sheet = document.getElementById("cv-sheet");
+        while (sheet.scrollHeight > 1020 && currentFontSize > 8) {
+          currentFontSize -= 0.5;
+          document.documentElement.style.setProperty("--cv-size", currentFontSize + "pt");
+        }
+        document.getElementById("val-size").textContent = currentFontSize + "pt";
+        checkPageFit();
+      }
+      window.print();
+    }
+
+    function updateDegreeOptionsText() {
+      const sel = document.getElementById("sel-edu-degree");
+      Array.from(sel.options).forEach(opt => {
+        if (opt.dataset.ar && opt.dataset.en) {
+          opt.textContent = currentLang === "ar" ? opt.dataset.ar : opt.dataset.en;
+        }
+      });
+      document.getElementById("opt-degree-default").textContent = i18n[currentLang].selectDegree;
+    }
+
+    function getFormattedDegreeLine() {
+      const sel = document.getElementById("sel-edu-degree");
+      const selectedOpt = sel.options[sel.selectedIndex];
+      const degreeLabel = selectedOpt && selectedOpt.value
+        ? (currentLang === "ar" ? selectedOpt.dataset.ar : selectedOpt.dataset.en)
+        : "";
+      const major = document.getElementById("in-edu-major").value.trim();
+
+      if (degreeLabel && major) {
+        return currentLang === "en" ? `${degreeLabel} in ${major}` : `${degreeLabel} في ${major}`;
+      }
+      return degreeLabel || major || i18n[currentLang].defEduDegree;
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("btn-lang").textContent = t.switchBtn;
+      document.getElementById("btn-print").textContent = t.printBtn;
+      document.getElementById("lbl-editor-title").textContent = t.editorTitle;
+      document.getElementById("lbl-preview-title").textContent = t.previewTitle;
+      document.getElementById("lbl-font-family").textContent = t.fontFamily;
+      document.getElementById("lbl-font-size").textContent = t.fontSize;
+      document.getElementById("lbl-line-height").textContent = t.lineHeight;
+      document.getElementById("lbl-onepage").textContent = t.onePage;
+      document.getElementById("lbl-name").textContent = t.name;
+      document.getElementById("lbl-role").textContent = t.role;
+      document.getElementById("lbl-contact").textContent = t.contact;
+      document.getElementById("lbl-summary").textContent = t.summary;
+      document.getElementById("lbl-edu-degree").textContent = t.eduDegree;
+      document.getElementById("lbl-edu-major").textContent = t.eduMajor;
+      document.getElementById("lbl-edu-inst").textContent = t.eduInst;
+      document.getElementById("lbl-edu-gpa").textContent = t.eduGpa;
+      document.getElementById("lbl-exp-group").textContent = t.expGroup;
+      document.getElementById("lbl-proj-group").textContent = t.projGroup;
+      document.getElementById("btn-add-exp").textContent = t.addBtn;
+      document.getElementById("btn-add-proj").textContent = t.addBtn;
+      document.getElementById("lbl-skills").textContent = t.skills;
+      document.getElementById("lbl-certs").textContent = t.certs;
+      document.getElementById("lbl-langs").textContent = t.langs;
+
+      document.getElementById("sec-summary").textContent = t.secSummary;
+      document.getElementById("sec-edu").textContent = t.secEdu;
+      document.getElementById("sec-exp").textContent = t.secExp;
+      document.getElementById("sec-proj").textContent = t.secProj;
+      document.getElementById("sec-skills").textContent = t.secSkills;
+      document.getElementById("sec-certs").textContent = t.secCerts;
+      document.getElementById("sec-langs").textContent = t.secLangs;
+
+      updateDegreeOptionsText();
+      renderDynamicInputs("exp");
+      renderDynamicInputs("proj");
+      renderPreview();
+    }
+
+    function addItem(type) {
+      state[type].push({ head: "", bullets: "" });
+      renderDynamicInputs(type);
+      renderPreview();
+    }
+
+    function removeItem(type, index) {
+      state[type].splice(index, 1);
+      renderDynamicInputs(type);
+      renderPreview();
+    }
+
+    function updateItem(type, index, field, value) {
+      state[type][index][field] = value;
+      renderPreview();
+    }
+
+    function renderDynamicInputs(type) {
+      const t = i18n[currentLang];
+      const container = document.getElementById(`${type}-list`);
+      const phHead = type === "exp" ? t.phHeadExp : t.phHeadProj;
+      const phBullets = type === "exp" ? t.phBulletsExp : t.phBulletsProj;
+      container.innerHTML = "";
+
+      state[type].forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <input type="text" placeholder="${phHead}" value="${escapeHtml(item.head)}"
+            oninput="updateItem('${type}', ${index}, 'head', this.value)" />
+          <textarea placeholder="${phBullets}"
+            oninput="updateItem('${type}', ${index}, 'bullets', this.value)">${escapeHtml(item.bullets)}</textarea>
+          ${state[type].length > 1 ? `<button type="button" class="btn-remove" onclick="removeItem('${type}', ${index})">${t.remove}</button>` : ""}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function formatContactLine(raw, fallback) {
+      const text = raw.trim() || fallback;
+      return text.split("|").map(part => {
+        const clean = part.trim();
+        if (clean.includes("@") && !clean.includes(" ")) {
+          return `<a href="mailto:${escapeHtml(clean)}">${escapeHtml(clean)}</a>`;
+        }
+        if (clean.includes("linkedin.com") || clean.startsWith("http")) {
+          const href = clean.startsWith("http") ? clean : `https://${clean}`;
+          return `<a href="${escapeHtml(href)}" target="_blank">${escapeHtml(clean)}</a>`;
+        }
+        return escapeHtml(clean);
+      }).join(" | ");
+    }
+
+    function renderBlocks(type, outId, wrapId) {
+      const container = document.getElementById(outId);
+      const wrap = document.getElementById(wrapId);
+      const valid = state[type].filter(i => i.head.trim() || i.bullets.trim());
+
+      if (valid.length === 0) {
+        wrap.style.display = "none";
+        container.innerHTML = "";
+        return;
+      }
+
+      wrap.style.display = "block";
+      container.innerHTML = valid.map(item => {
+        const lines = item.bullets
+          .split("\n")
+          .map(l => l.replace(/^[•\-*]\s*/, "").trim())
+          .filter(Boolean);
+
+        return `
+          <div class="std-block">
+            ${item.head ? `<div class="std-block-head">${escapeHtml(item.head)}</div>` : ""}
+            ${lines.length ? `<ul class="std-bullets">${lines.map(l => `<li>${escapeHtml(l)}</li>`).join("")}</ul>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBulletList(rawText, outId, wrapId) {
+      const list = document.getElementById(outId);
+      const wrap = document.getElementById(wrapId);
+      const lines = rawText
+        .split("\n")
+        .map(l => l.replace(/^[•\-*]\s*/, "").trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        wrap.style.display = "none";
+        list.innerHTML = "";
+        return;
+      }
+
+      wrap.style.display = "block";
+      list.innerHTML = lines.map(line => {
+        const idx = line.indexOf(":");
+        if (idx > 0) {
+          const label = line.slice(0, idx + 1);
+          const rest = line.slice(idx + 1);
+          return `<li><strong>${escapeHtml(label)}</strong>${escapeHtml(rest)}</li>`;
+        }
+        return `<li>${escapeHtml(line)}</li>`;
+      }).join("");
+    }
+
+    function renderPreview() {
+      const t = i18n[currentLang];
+      const nameVal = document.getElementById("in-name").value.trim();
+
+      document.title = nameVal ? `${nameVal} | Rahaf CV` : "Rahaf CV";
+      document.getElementById("out-name").textContent = nameVal || t.defName;
+      document.getElementById("out-role").textContent = document.getElementById("in-role").value.trim() || t.defRole;
+      document.getElementById("out-contact").innerHTML = formatContactLine(document.getElementById("in-contact").value, t.defContact);
+
+      document.getElementById("out-summary").textContent = document.getElementById("in-summary").value.trim() || t.defSummary;
+      document.getElementById("out-edu-degree").textContent = getFormattedDegreeLine();
+      document.getElementById("out-edu-inst").textContent = document.getElementById("in-edu-inst").value.trim() || t.defEduInst;
+      document.getElementById("out-edu-gpa").textContent = document.getElementById("in-edu-gpa").value.trim() || t.defEduGpa;
+
+      renderBlocks("exp", "out-exp", "wrap-exp");
+      renderBlocks("proj", "out-proj", "wrap-proj");
+      renderBulletList(document.getElementById("in-skills").value, "out-skills", "wrap-skills");
+      renderBulletList(document.getElementById("in-certs").value, "out-certs", "wrap-certs");
+      renderBulletList(document.getElementById("in-langs").value, "out-langs", "wrap-langs");
+
+      checkPageFit();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    applyLanguage();
+  </script>
+
+</body>
+</html>
