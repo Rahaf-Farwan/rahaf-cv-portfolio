@@ -95,6 +95,16 @@
       background-color: rgba(255, 255, 255, 0.12);
     }
 
+    .btn-danger-outline {
+      background-color: rgba(185, 28, 28, 0.18);
+      color: #fee2e2;
+      border: 1px solid rgba(254, 202, 202, 0.55);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: rgba(185, 28, 28, 0.35);
+    }
+
     /* شريط التحكم العلوي بالخط والحجم */
     .top-controls {
       background-color: var(--white);
@@ -193,6 +203,25 @@
       width: 18px;
       height: 18px;
       accent-color: var(--navy);
+    }
+
+    .save-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f5132;
+      background-color: #d1e7dd;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .print-tip {
+      display: none;
+      background-color: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 0.82rem;
+      padding: 8px 20px;
+      text-align: center;
     }
 
     .container {
@@ -478,6 +507,7 @@
     @media print {
       header,
       .top-controls,
+      .print-tip,
       .editor-panel,
       .preview-panel > .panel-title {
         display: none !important;
@@ -507,16 +537,19 @@
 
   <header>
     <div>
-      <div class="brand-title">Rahaf CV | رهف CV</div>
+      <div class="brand-title">Rahaf CV</div>
       <div class="brand-sub">Your Career. Your Story. — Standard ATS Resume Builder</div>
     </div>
     <div class="header-actions">
       <button class="btn btn-outline" id="btn-lang" onclick="toggleLang()">العربية</button>
+      <button class="btn btn-danger-outline" id="btn-clear" onclick="clearSavedData()">Clear Data</button>
       <button class="btn btn-white" id="btn-print" onclick="printSinglePage()">Print / Save PDF</button>
     </div>
   </header>
 
-  <!-- شريط التحكم بالخط والحجم في أعلى الصفحة -->
+  <div class="print-tip" id="print-tip"></div>
+
+  <!-- شريط التحكم العلوي بالخط والحجم في أعلى الصفحة -->
   <div class="top-controls">
     <div class="control-group">
       <div class="control-item">
@@ -556,6 +589,7 @@
         <span id="lbl-onepage">1-Page Auto Fit</span>
       </label>
       <span id="page-status" style="color:#0f5132;">1 Page Ready ✓</span>
+      <span class="save-badge" id="save-badge">Auto-Saved ✓</span>
     </div>
   </div>
 
@@ -701,8 +735,10 @@
   </main>
 
   <script>
+    const STORAGE_KEY = "rahaf_cv_builder_v1";
     let currentLang = "en";
     let currentFontSize = 10;
+    let isHydrating = false;
 
     const state = {
       exp: [{ head: "", bullets: "" }],
@@ -713,7 +749,11 @@
       en: {
         dir: "ltr",
         switchBtn: "العربية",
+        clearBtn: "Clear Data",
+        clearConfirm: "Clear all saved resume data and start fresh?",
+        savedBadge: "Auto-Saved ✓",
         printBtn: "Print / Save PDF",
+        printTip: "If the print dialog does not open automatically on mobile, use your browser Share/Menu button and choose Print or Save as PDF.",
         editorTitle: "Resume Details",
         previewTitle: "Standard Resume Preview (1 Page)",
         fontFamily: "Font Family:",
@@ -758,7 +798,11 @@
       ar: {
         dir: "rtl",
         switchBtn: "English",
+        clearBtn: "مسح البيانات",
+        clearConfirm: "هل تريدين مسح جميع بيانات السيرة الذاتية المحفوظة والبدء من جديد؟",
+        savedBadge: "تم الحفظ ✓",
         printBtn: "طباعة / حفظ PDF",
+        printTip: "إذا لم تفتح نافذة الطباعة تلقائيًا على الجوال، افتحي قائمة المتصفح أو زر المشاركة واختاري Print / طباعة أو Save as PDF.",
         editorTitle: "بيانات السيرة الذاتية",
         previewTitle: "معاينة القالب المعياري (صفحة واحدة)",
         fontFamily: "نوع الخط:",
@@ -802,6 +846,104 @@
       }
     };
 
+    function saveToStorage() {
+      if (isHydrating) return;
+      try {
+        const payload = {
+          lang: currentLang,
+          fontFamily: document.getElementById("sel-font").value,
+          fontSize: currentFontSize,
+          lineHeight: document.getElementById("sel-line").value,
+          onePage: document.getElementById("chk-onepage").checked,
+          name: document.getElementById("in-name").value,
+          role: document.getElementById("in-role").value,
+          contact: document.getElementById("in-contact").value,
+          summary: document.getElementById("in-summary").value,
+          eduDegree: document.getElementById("sel-edu-degree").value,
+          eduMajor: document.getElementById("in-edu-major").value,
+          eduInst: document.getElementById("in-edu-inst").value,
+          eduGpa: document.getElementById("in-edu-gpa").value,
+          skills: document.getElementById("in-skills").value,
+          certs: document.getElementById("in-certs").value,
+          langs: document.getElementById("in-langs").value,
+          exp: state.exp,
+          proj: state.proj
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        const badge = document.getElementById("save-badge");
+        badge.textContent = i18n[currentLang].savedBadge;
+      } catch (e) {
+        // تجاهل الخطأ في وضع التصفح الخفي المقيد
+      }
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        isHydrating = true;
+
+        if (data.lang === "ar" || data.lang === "en") currentLang = data.lang;
+        if (data.fontFamily) document.getElementById("sel-font").value = data.fontFamily;
+        if (typeof data.fontSize === "number") currentFontSize = data.fontSize;
+        if (data.lineHeight) document.getElementById("sel-line").value = data.lineHeight;
+        if (typeof data.onePage === "boolean") document.getElementById("chk-onepage").checked = data.onePage;
+
+        document.getElementById("in-name").value = data.name || "";
+        document.getElementById("in-role").value = data.role || "";
+        document.getElementById("in-contact").value = data.contact || "";
+        document.getElementById("in-summary").value = data.summary || "";
+        document.getElementById("sel-edu-degree").value = data.eduDegree || "";
+        document.getElementById("in-edu-major").value = data.eduMajor || "";
+        document.getElementById("in-edu-inst").value = data.eduInst || "";
+        document.getElementById("in-edu-gpa").value = data.eduGpa || "";
+        document.getElementById("in-skills").value = data.skills || "";
+        document.getElementById("in-certs").value = data.certs || "";
+        document.getElementById("in-langs").value = data.langs || "";
+
+        if (Array.isArray(data.exp) && data.exp.length > 0) state.exp = data.exp;
+        if (Array.isArray(data.proj) && data.proj.length > 0) state.proj = data.proj;
+
+        isHydrating = false;
+      } catch (e) {
+        isHydrating = false;
+      }
+    }
+
+    function clearSavedData() {
+      if (!confirm(i18n[currentLang].clearConfirm)) return;
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+
+      isHydrating = true;
+      currentFontSize = 10;
+      document.getElementById("sel-font").value = "Arial, Helvetica, sans-serif";
+      document.getElementById("sel-line").value = "1.3";
+      document.getElementById("chk-onepage").checked = true;
+
+      document.getElementById("in-name").value = "";
+      document.getElementById("in-role").value = "";
+      document.getElementById("in-contact").value = "";
+      document.getElementById("in-summary").value = "";
+      document.getElementById("sel-edu-degree").value = "";
+      document.getElementById("in-edu-major").value = "";
+      document.getElementById("in-edu-inst").value = "";
+      document.getElementById("in-edu-gpa").value = "";
+      document.getElementById("in-skills").value = "";
+      document.getElementById("in-certs").value = "";
+      document.getElementById("in-langs").value = "";
+
+      state.exp = [{ head: "", bullets: "" }];
+      state.proj = [{ head: "", bullets: "" }];
+      isHydrating = false;
+
+      updateTypography();
+      toggleOnePageMode();
+      applyLanguage();
+    }
+
     function changeFontSize(delta) {
       currentFontSize = Math.min(13, Math.max(8, currentFontSize + delta));
       updateTypography();
@@ -817,12 +959,14 @@
 
       document.getElementById("val-size").textContent = currentFontSize + "pt";
       checkPageFit();
+      saveToStorage();
     }
 
     function toggleOnePageMode() {
       const isOnePage = document.getElementById("chk-onepage").checked;
       document.documentElement.style.setProperty("--cv-sec-gap", isOnePage ? "8px" : "12px");
       checkPageFit();
+      saveToStorage();
     }
 
     function checkPageFit() {
@@ -839,6 +983,10 @@
     }
 
     function printSinglePage() {
+      const tip = document.getElementById("print-tip");
+      tip.textContent = i18n[currentLang].printTip;
+      tip.style.display = "block";
+
       if (document.getElementById("chk-onepage").checked) {
         const sheet = document.getElementById("cv-sheet");
         while (sheet.scrollHeight > 1020 && currentFontSize > 8) {
@@ -847,8 +995,16 @@
         }
         document.getElementById("val-size").textContent = currentFontSize + "pt";
         checkPageFit();
+        saveToStorage();
       }
-      window.print();
+
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          tip.style.display = "block";
+        }
+      }, 120);
     }
 
     function updateDegreeOptionsText() {
@@ -885,8 +1041,14 @@
       document.documentElement.lang = currentLang;
       document.documentElement.dir = t.dir;
 
+      document.title = "Rahaf CV";
       document.getElementById("btn-lang").textContent = t.switchBtn;
+      document.getElementById("btn-clear").textContent = t.clearBtn;
       document.getElementById("btn-print").textContent = t.printBtn;
+      document.getElementById("save-badge").textContent = t.savedBadge;
+      if (document.getElementById("print-tip").style.display === "block") {
+        document.getElementById("print-tip").textContent = t.printTip;
+      }
       document.getElementById("lbl-editor-title").textContent = t.editorTitle;
       document.getElementById("lbl-preview-title").textContent = t.previewTitle;
       document.getElementById("lbl-font-family").textContent = t.fontFamily;
@@ -1033,7 +1195,7 @@
       const t = i18n[currentLang];
       const nameVal = document.getElementById("in-name").value.trim();
 
-      document.title = nameVal ? `${nameVal} | Rahaf CV` : "Rahaf CV";
+      document.title = "Rahaf CV";
       document.getElementById("out-name").textContent = nameVal || t.defName;
       document.getElementById("out-role").textContent = document.getElementById("in-role").value.trim() || t.defRole;
       document.getElementById("out-contact").innerHTML = formatContactLine(document.getElementById("in-contact").value, t.defContact);
@@ -1050,6 +1212,7 @@
       renderBulletList(document.getElementById("in-langs").value, "out-langs", "wrap-langs");
 
       checkPageFit();
+      saveToStorage();
     }
 
     function escapeHtml(str) {
@@ -1060,6 +1223,9 @@
         .replace(/"/g, "&quot;");
     }
 
+    loadFromStorage();
+    updateTypography();
+    toggleOnePageMode();
     applyLanguage();
   </script>
 
